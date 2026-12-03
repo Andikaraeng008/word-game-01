@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Drought — a word game with one vowel banned every round</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen">
+    <h1 class="game-title">VOWEL<br>DROUGHT</h1>
+    <p class="tagline">One vowel is banned every round. Spell words without it.</p>
+    <div class="rules-box">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>Each round bans <strong>one vowel</strong> — shown in red. No word may use it.</li>
+        <li>Spell real words from your <strong>12 letter tiles</strong>. Click tiles or type.</li>
+        <li>Press <strong>ENTER</strong> to bank a word. Longer words and rare letters score more.</li>
+        <li>Beat the round target before the <strong>60-second</strong> timer runs out.</li>
+        <li>Five rounds, five banned vowels. Words in a row build a <strong>combo</strong>.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> click tiles or type letters &middot; ENTER submit &middot; BACKSPACE undo &middot; R new rack (&minus;10 pts) &middot; S shuffle &middot; H help</p>
+    </div>
+    <p class="twist">THE TWIST: the banned vowel changes every round — the words you lean on keep disappearing.</p>
+    <button id="btn-start" class="big-button">PLAY — press ENTER</button>
+    <div class="tile-preview" id="title-tiles" aria-hidden="true"></div>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">ROUND</span><span id="hud-round" class="hud-value">1 / 5</span></div>
+      <div class="hud-item"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">1:00</span></div>
+      <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">TARGET</span><span id="hud-target" class="hud-value">40</span></div>
+      <div class="hud-item"><span class="hud-label">COMBO</span><span id="hud-combo" class="hud-value">x1</span></div>
+    </header>
+    <div id="banned-badge" class="banned-badge">NO <span id="banned-letter">E</span> THIS ROUND</div>
+    <div id="time-bar"><div id="time-fill"></div></div>
+    <div id="current-word" class="current-word">&nbsp;</div>
+    <div id="message" class="message">Spell a word from the rack — no E allowed!</div>
+    <div id="rack" class="rack"></div>
+    <div class="actions">
+      <button id="btn-submit" class="action-button primary">SUBMIT (ENTER)</button>
+      <button id="btn-clear" class="action-button">CLEAR</button>
+      <button id="btn-shuffle" class="action-button">SHUFFLE (S)</button>
+      <button id="btn-newrack" class="action-button">NEW RACK &minus;10 (R)</button>
+      <button id="btn-help" class="action-button">HELP (H)</button>
+    </div>
+    <div class="history-box">
+      <h3>WORDS THIS ROUND</h3>
+      <ul id="history"></ul>
+    </div>
+  </section>
+
+  <!-- Round end screen -->
+  <section id="screen-round" class="screen hidden">
+    <h1 id="round-title" class="end-title">ROUND CLEAR!</h1>
+    <p id="round-line" class="end-line">You scored 0 — target was 40.</p>
+    <p id="round-best" class="end-line">Best word: —</p>
+    <button id="btn-next" class="big-button">NEXT ROUND — press ENTER</button>
+  </section>
+
+  <!-- Game over screen -->
+  <section id="screen-over" class="screen hidden">
+    <h1 id="over-title" class="end-title">GAME OVER</h1>
+    <p class="tagline" id="over-sub">The drought wins this time.</p>
+    <div class="score-box">
+      <div class="score-big"><span class="hud-label">TOTAL SCORE</span><span id="over-score" class="score-number">0</span></div>
+      <p id="over-rounds" class="end-line">Rounds cleared: 0 / 5</p>
+      <p id="over-best" class="end-line">Best word: —</p>
+      <p id="over-words" class="end-line">Words spelled: 0</p>
+    </div>
+    <button id="btn-again" class="big-button">PLAY AGAIN — press ENTER</button>
+  </section>
+
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
